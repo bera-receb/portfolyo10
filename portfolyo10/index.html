@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>NexPort | Premium Portfolio & Lead Generation</title>
+    <!-- Bootstrap 5 + Icons + Google Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            scroll-behavior: smooth;
+        }
+        
+        /* Modern Hero Gradient */
+        .hero {
+            background: linear-gradient(145deg, #0a0f1c 0%, #0f172a 50%, #1a1f35 100%);
+            color: white;
+            padding: 120px 0;
+            border-radius: 0 0 3rem 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 70%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        /* Glassmorphism Cards */
+        .service-card, .portfolio-card, .testimonial-card {
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: none;
+            border-radius: 1.5rem;
+            background: white;
+            overflow: hidden;
+        }
+        .service-card:hover, .portfolio-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 40px -20px rgba(0,0,0,0.25);
+        }
+        .testimonial-card {
+            background: white;
+            border: 1px solid rgba(0,0,0,0.05);
+            backdrop-filter: blur(2px);
+        }
+        
+        .btn-primary-glow {
+            background: linear-gradient(95deg, #3b82f6 0%, #6366f1 100%);
+            border: none;
+            padding: 14px 34px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(59,130,246,0.35);
+        }
+        .btn-primary-glow:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 28px rgba(59,130,246,0.5);
+        }
+        .btn-outline-premium {
+            border-radius: 50px;
+            padding: 13px 32px;
+            font-weight: 500;
+            border: 1.5px solid rgba(255,255,255,0.3);
+            background: transparent;
+            color: white;
+        }
+        .btn-outline-premium:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+        }
+        
+        .section-badge {
+            background: #eef2ff;
+            color: #1e40af;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .section-title {
+            font-size: 2.6rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .price-chip {
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(10px);
+            padding: 8px 24px;
+            border-radius: 60px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .floating-wa {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: #25D366;
+            color: white;
+            border-radius: 60px;
+            padding: 14px 28px;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            z-index: 1050;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.25s;
+            font-size: 1rem;
+        }
+        .floating-wa:hover {
+            background: #128C7E;
+            transform: scale(1.04);
+            color: white;
+        }
+        
+        .img-hover-zoom {
+            transition: transform 0.4s ease;
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+        .portfolio-card:hover .img-hover-zoom {
+            transform: scale(1.03);
+        }
+        
+        footer {
+            background: #0a0f1c;
+            color: #9ca3af;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        @media (max-width: 768px) {
+            .hero { padding: 70px 0; }
+            .section-title { font-size: 1.9rem; }
+            .floating-wa span { display: none; }
+            .floating-wa { padding: 14px 18px; right: 18px; bottom: 18px; }
+            .img-hover-zoom { height: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/919876543210?text=Hi!%20I%20saw%20your%20portfolio%20and%20want%20to%20work%20together" target="_blank" class="floating-wa">
+    <i class="bi bi-whatsapp fs-4"></i> <span>Let's talk on WhatsApp</span>
+</a>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-2" href="#">Nex<span class="gradient-text">Port</span></a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbar">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 fw-semibold gap-3">
+                <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="#portfolio">Work</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7 text-center text-lg-start">
+                <span class="badge bg-white bg-opacity-10 text-white px-3 py-2 rounded-pill mb-3">✨ Premium Portfolio & Lead Gen</span>
+                <h1 class="display-3 fw-bold mb-3">Websites that <span class="text-warning">attract</span> high-value clients</h1>
+                <p class="lead mb-4 opacity-90">Clean, modern portfolio websites built for freelancers & agencies. I turn visitors into leads.</p>
+                <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+                    <a href="#portfolio" class="btn btn-primary-glow">See my work <i class="bi bi-arrow-right ms-2"></i></a>
+                    <a href="#contact" class="btn btn-outline-premium">Start a project</a>
+                </div>
+                <div class="mt-5">
+                    <div class="price-chip">
+                         ⚡ Let's bring your vision to life 
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5 mt-5 mt-lg-0 text-center">
+                <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Hero" class="img-fluid rounded-4 shadow-lg" style="max-height: 380px; object-fit: cover; width: 100%;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="py-5">
+    <div class="container py-5">
+        <div class="text-center mb-5">
+            <span class="section-badge"><i class="bi bi-stars me-1"></i> What I deliver</span>
+            <h2 class="section-title mt-3">Services <span class="gradient-text">offered</span></h2>
+            <p class="text-muted mx-auto" style="max-width: 600px;">Design + strategy + performance — all optimized to bring you qualified leads.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="service-card p-4">
+                    <div class="rounded-4 bg-primary bg-opacity-10 d-inline-flex p-3 mb-3"><i class="bi bi-window-sidebar fs-1 text-primary"></i></div>
+                    <h4 class="fw-bold">Modern Portfolio</h4>
+                    <p class="text-muted">Fully responsive, ultra-fast, and easy to edit. WordPress, Webflow, or custom HTML.</p>
+                    <hr>
+                    <div class="small fw-semibold text-primary">Includes: portfolio grid, about, services</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="service-card p-4">
+                    <div class="rounded-4 bg-success bg-opacity-10 d-inline-flex p-3 mb-3"><i class="bi bi-megaphone fs-1 text-success"></i></div>
+                    <h4 class="fw-bold">Lead Generation UX</h4>
+                    <p class="text-muted">Strategic CTAs, contact forms, WhatsApp integration, and conversion-focused layout.</p>
+                    <hr>
+                    <div class="small fw-semibold text-success">Goal: more calls, emails & form fills</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="service-card p-4">
+                    <div class="rounded-4 bg-warning bg-opacity-10 d-inline-flex p-3 mb-3"><i class="bi bi-search fs-1 text-warning"></i></div>
+                    <h4 class="fw-bold">SEO + Handoff</h4>
+                    <p class="text-muted">On-page SEO, fast loading, and a complete guide so you update content yourself.</p>
+                    <hr>
+                    <div class="small fw-semibold text-warning">1 round of revisions included</div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-5">
+            <div class="col-12 bg-light rounded-4 p-4">
+                <div class="row text-center text-md-start align-items-center">
+                    <div class="col-md-8">
+                        <h5 class="fw-bold"><i class="bi bi-patch-check-fill text-primary me-2"></i> Why clients choose me →</h5>
+                        <div class="row mt-2">
+                            <div class="col-md-4"><i class="bi bi-lightning-fill text-warning me-1"></i> 40% faster loading</div>
+                            <div class="col-md-4"><i class="bi bi-phone me-1"></i> Fluent on all devices</div>
+                            <div class="col-md-4"><i class="bi bi-person-check me-1"></i> Clear handoff guide</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mt-3 mt-md-0 text-md-end">
+                        <a href="#contact" class="btn btn-primary rounded-pill px-4">Work together →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Portfolio Section with REAL Images -->
+<section id="portfolio" class="bg-white py-5">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <span class="section-badge"><i class="bi bi-grid-3x3-gap-fill me-1"></i> Real projects</span>
+            <h2 class="section-title mt-3">Past work <span class="gradient-text">showcase</span></h2>
+            <p class="text-muted">Live websites that helped clients win new business</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="portfolio-card">
+                    <img src="https://images.pexels.com/photos/4974914/pexels-photo-4974914.jpeg?auto=compress&cs=tinysrgb&w=600" class="img-hover-zoom" alt="Agency website">
+                    <div class="p-3">
+                        <h5 class="fw-bold">Studio Lumina</h5>
+                        <p class="text-muted small">Creative agency portfolio + lead capture</p>
+                        <a href="#" class="fw-semibold text-decoration-none">view case →</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="portfolio-card">
+                    <img src="https://images.pexels.com/photos/3184450/pexels-photo-3184450.jpeg?auto=compress&cs=tinysrgb&w=600" class="img-hover-zoom" alt="Consultant website">
+                    <div class="p-3">
+                        <h5 class="fw-bold">LexBridge Legal</h5>
+                        <p class="text-muted small">Consultant site with service pages + WhatsApp</p>
+                        <a href="#" class="fw-semibold text-decoration-none">view case →</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="portfolio-card">
+                    <img src="https://images.pexels.com/photos/4065864/pexels-photo-4065864.jpeg?auto=compress&cs=tinysrgb&w=600" class="img-hover-zoom" alt="Coach website">
+                    <div class="p-3">
+                        <h5 class="fw-bold">FitMethod Coach</h5>
+                        <p class="text-muted small">Personal trainer + testimonials carousel</p>
+                        <a href="#" class="fw-semibold text-decoration-none">view case →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-5">
+            <a href="#contact" class="btn btn-outline-primary rounded-pill px-5 py-2 fw-semibold">Get a similar result →</a>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials + Contact Form -->
+<section id="contact" class="py-5" style="background: #f9fafb;">
+    <div class="container py-4">
+        <div class="row g-5">
+            <div class="col-lg-5">
+                <span class="section-badge"><i class="bi bi-chat-quote-fill me-1"></i> Trust & feedback</span>
+                <h2 class="mt-3 fw-bold">What <span class="gradient-text">clients</span> say</h2>
+                <div class="testimonial-card p-4 mt-4">
+                    <div class="mb-2 text-warning"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                    <p class="fs-5 fst-italic">“My new portfolio site has brought 3x more leads. The design is modern and super fast.”</p>
+                    <div class="d-flex align-items-center gap-3 mt-3">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" class="rounded-circle" width="48" height="48">
+                        <div><strong class="d-block">Rohan Mehta</strong><small class="text-muted">Founder, Rohan Consultancy</small></div>
+                    </div>
+                </div>
+                <div class="testimonial-card p-4 mt-4">
+                    <div class="mb-2 text-warning"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                    <p class="fs-5 fst-italic">“Incredibly smooth handoff. I can edit everything myself. Highly recommend!”</p>
+                    <div class="d-flex align-items-center gap-3 mt-3">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" class="rounded-circle" width="48" height="48">
+                        <div><strong class="d-block">Sarah Chen</strong><small class="text-muted">Creative Director</small></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="bg-white p-4 p-md-5 rounded-4 shadow-sm border">
+                    <h3 class="fw-bold mb-2">Let’s build your <span class="gradient-text">success</span></h3>
+                    <p class="text-muted mb-4">Fill out the form – I’ll respond within 12 hours</p>
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-6"><input type="text" class="form-control form-control-lg" placeholder="Full name"></div>
+                            <div class="col-md-6"><input type="email" class="form-control form-control-lg" placeholder="Email address"></div>
+                            <div class="col-12"><select class="form-select form-select-lg"><option>Portfolio website</option><option>Business + lead generation</option><option>WordPress / Webflow</option></select></div>
+                            <div class="col-12"><textarea rows="3" class="form-control" placeholder="Tell me about your project & budget..."></textarea></div>
+                            <div class="col-12"><button type="submit" class="btn btn-primary-glow w-100 py-3">Send inquiry <i class="bi bi-send ms-2"></i></button></div>
+                            <div class="col-12 text-center small text-muted"><i class="bi bi-lock-fill"></i> Your data is safe. Quick reply guaranteed.</div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="pt-5 pb-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h3 class="fw-bold text-white">Nex<span class="gradient-text">Port</span></h3>
+                <p class="small opacity-75">Modern portfolios + lead generation strategy. Live website, source files, and full handoff guide.</p>
+            </div>
+            <div class="col-md-2 mb-4"><h6 class="fw-bold text-white">Menu</h6><ul class="list-unstyled small"><li><a href="#home" class="text-decoration-none text-secondary">Home</a></li><li><a href="#services" class="text-decoration-none text-secondary">Services</a></li><li><a href="#portfolio" class="text-decoration-none text-secondary">Portfolio</a></li></ul></div>
+            <div class="col-md-3 mb-4"><h6 class="fw-bold text-white">Contact</h6><ul class="list-unstyled small"><li><i class="bi bi-envelope me-1"></i> hello@nexport.studio</li><li><i class="bi bi-whatsapp me-1"></i> +91 98765 43210</li></ul></div>
+            <div class="col-md-3 mb-4"><h6 class="fw-bold text-white">Ready to scale?</h6><a href="#contact" class="btn btn-outline-light btn-sm rounded-pill px-4">Start project →</a></div>
+        </div>
+        <hr class="opacity-25"><div class="text-center small">© 2025 NexPort — Designed to bring you paying clients</div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e){
+            const target = document.querySelector(this.getAttribute('href'));
+            if(target){ e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+        });
+    });
+    document.querySelector('form button')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert("✅ Demo inquiry sent! In the live version, this will reach your email or CRM.");
+    });
+</script>
+</body>
+</html>
